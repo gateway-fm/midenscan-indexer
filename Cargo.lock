@@ -1129,9 +1129,9 @@ dependencies = [
 
 [[package]]
 name = "curve25519-dalek"
-version = "5.0.0"
+version = "5.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5eed333089e2e1c1ac8c6c0398e5e2497b4c9926ca6d0365ed1e099afa5bc23"
+checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.3.1",
@@ -2421,6 +2421,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "inventory"
+version = "0.3.25"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6928282826c822ad91bf1c9a1cb90a30ba1c26770749929b4656cd6be829cd7c"
+dependencies = [
+ "rustversion",
+]
+
+[[package]]
 name = "ipnet"
 version = "2.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3023,9 +3032,9 @@ dependencies = [
 
 [[package]]
 name = "miden-crypto"
-version = "0.36.2"
+version = "0.36.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a60dd57d6674bdee5db0572d856f434e832df424c9350d1070b4632777d60c9b"
+checksum = "e4b8cc1cc924ddb6039ecf38e28c41c7f643ce440149b3c32e1c11fc04173aab"
 dependencies = [
  "blake3",
  "cc",
@@ -3214,8 +3223,8 @@ dependencies = [
 
 [[package]]
 name = "miden-node-grpc-error-macro"
-version = "0.18.0"
-source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.0#076f4dbdee1e150682534de378d13905eef0462e"
+version = "0.18.4"
+source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.4#38f73b2d6062931c4d6847763ce67560a53a346e"
 dependencies = [
  "quote",
  "syn 2.0.119",
@@ -3223,8 +3232,8 @@ dependencies = [
 
 [[package]]
 name = "miden-node-persistence"
-version = "0.18.0"
-source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.0#076f4dbdee1e150682534de378d13905eef0462e"
+version = "0.18.4"
+source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.4#38f73b2d6062931c4d6847763ce67560a53a346e"
 dependencies = [
  "miden-objects",
  "miden-protobuf",
@@ -3237,8 +3246,8 @@ dependencies = [
 
 [[package]]
 name = "miden-node-proto"
-version = "0.18.0"
-source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.0#076f4dbdee1e150682534de378d13905eef0462e"
+version = "0.18.4"
+source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.4#38f73b2d6062931c4d6847763ce67560a53a346e"
 dependencies = [
  "anyhow",
  "build-rs",
@@ -3264,13 +3273,14 @@ dependencies = [
  "tonic-prost",
  "tonic-prost-build",
  "tower",
+ "tracing",
  "url",
 ]
 
 [[package]]
 name = "miden-node-proto-build"
-version = "0.18.0"
-source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.0#076f4dbdee1e150682534de378d13905eef0462e"
+version = "0.18.4"
+source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.4#38f73b2d6062931c4d6847763ce67560a53a346e"
 dependencies = [
  "build-rs",
  "codegen",
@@ -3283,18 +3293,21 @@ dependencies = [
 
 [[package]]
 name = "miden-node-tracing"
-version = "0.18.0"
-source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.0#076f4dbdee1e150682534de378d13905eef0462e"
+version = "0.18.4"
+source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.4#38f73b2d6062931c4d6847763ce67560a53a346e"
 dependencies = [
  "anyhow",
+ "axum 0.8.9",
  "bytes",
  "http",
  "http-body-util",
+ "inventory",
  "miden-node-tracing-macro",
  "miden-protocol",
  "opentelemetry",
  "opentelemetry-otlp",
  "opentelemetry_sdk",
+ "serde",
  "tokio",
  "tonic",
  "tower-http",
@@ -3306,8 +3319,8 @@ dependencies = [
 
 [[package]]
 name = "miden-node-tracing-macro"
-version = "0.18.0"
-source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.0#076f4dbdee1e150682534de378d13905eef0462e"
+version = "0.18.4"
+source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.4#38f73b2d6062931c4d6847763ce67560a53a346e"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3316,10 +3329,11 @@ dependencies = [
 
 [[package]]
 name = "miden-node-utils"
-version = "0.18.0"
-source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.0#076f4dbdee1e150682534de378d13905eef0462e"
+version = "0.18.4"
+source = "git+https://github.com/0xMiden/miden-node?tag=v0.18.4#38f73b2d6062931c4d6847763ce67560a53a346e"
 dependencies = [
  "anyhow",
+ "axum 0.8.9",
  "backon",
  "clap",
  "fs-err",
@@ -3337,17 +3351,15 @@ dependencies = [
  "tokio",
  "tokio-util",
  "tonic",
- "tower",
  "tower-http",
- "tower_governor",
  "url",
 ]
 
 [[package]]
 name = "miden-objects"
-version = "0.18.0"
+version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "170bcc189e4623f2a8725ddec475367d777258610828f5940518ba2ea08faccb"
+checksum = "3fce8bb6c6060b2afaf26e4681f63a2ea91319905b023b391192599297be63ca"
 dependencies = [
  "miden-protobuf",
  "miden-protocol",
@@ -3461,9 +3473,9 @@ dependencies = [
 
 [[package]]
 name = "miden-protobuf"
-version = "0.18.0"
+version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "51056781525d61d41099035323c4968f29195fcc7ced3ef9d0ca0d7c23913eb9"
+checksum = "8fc8214c319a63e6cd0e387f2d54590608c6f954a9b7f25fe38e295ed8cd7f5f"
 dependencies = [
  "miden-protobuf-derive",
  "proc-macro-crate",
@@ -3475,9 +3487,9 @@ dependencies = [
 
 [[package]]
 name = "miden-protobuf-derive"
-version = "0.18.0"
+version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1bffdbebcd8c56950c4541847ce9970208f4a5f38040e473306d24998a2e135"
+checksum = "d35699485b7283e6b3d1cec9836789c434ba38769699f6d1d63fc4e01f43b165"
 dependencies = [
  "heck",
  "proc-macro-crate",
@@ -3488,9 +3500,9 @@ dependencies = [
 
 [[package]]
 name = "miden-protocol"
-version = "0.18.0"
+version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7195faa3cf750acdf8b8ada4a8421f3944ec0f81d6c9d4380e7bb0679c5b0200"
+checksum = "58266472045d61a4483896489fbe99c486137875122df56679f863d3e4cd3a33"
 dependencies = [
  "bech32",
  "fs-err",
@@ -3517,9 +3529,9 @@ dependencies = [
 
 [[package]]
 name = "miden-protocol-build-utils"
-version = "0.18.0"
+version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b2667eb58437e96e451439a12946caf8c220184f90b79128287ddeb0ecf0d0b3"
+checksum = "168a278aabcedf2f8a087624be5733669786609df9b3cfae5c031a1a27dd5d1e"
 dependencies = [
  "fs-err",
  "miden-assembly",
@@ -3555,9 +3567,9 @@ dependencies = [
 
 [[package]]
 name = "miden-standards"
-version = "0.18.0"
+version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0e9dbaf9611d799169a51bf2ae2a25578993a8ba69fd42669a8fa04877999bc1"
+checksum = "8ce51ba4798fcc11f528978fffa178c8eaa31683013c5d1cc099459a7036a616"
 dependencies = [
  "bon",
  "miden-assembly",
@@ -6063,7 +6075,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
