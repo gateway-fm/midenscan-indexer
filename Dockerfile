@@ -1,7 +1,7 @@
 # trixie (Debian 13): bookworm left standard security support in June 2026;
 # builder and runtime must stay on the same Debian release so the glibc the
 # binary links against matches the runtime.
-FROM rust:1.98.1-slim-trixie AS builder
+FROM rust:1.100.1-slim-trixie AS builder
 
 # clang/libclang-dev: miden-node-proto 0.18 pulls in RocksDB (via
 # miden-node-utils -> miden-crypto "rocksdb"), whose bindings need libclang.
