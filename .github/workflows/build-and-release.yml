@@ -1,0 +1,78 @@
+name: Release & Publish Image
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch, tag or commit SHA to build and tag'
+        required: true
+        default: 'main'
+      custom_tag:
+        description: 'Exact version to release, without the "v" prefix (e.g. 0.16.0-alpha.1). Leave empty to auto-bump patch.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    name: Build and push Docker image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # tag and release via GITHUB_TOKEN
+      id-token: write # Docker Hub OIDC
+    outputs:
+      release_tag: ${{ steps.bump_tag.outputs.new_tag }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Resolve commit
+        id: commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Login to Docker Hub (OIDC)
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        env:
+          DOCKERHUB_OIDC_CONNECTIONID: ${{ vars.DOCKERHUB_OIDC_CONNECTIONID_LEGACY }}
+        with:
+          username: gatewayfm
+
+      - name: Bump version and push tag
+        id: bump_tag
+        uses: mathieudutour/github-tag-action@d745f2e74aaf1ee82e747b181f7a0967978abee0 # v6.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          default_bump: patch
+          tag_prefix: v
+          custom_tag: ${{ inputs.custom_tag }}
+          commit_sha: ${{ steps.commit.outputs.sha }}
+          append_to_pre_release_tag: ""
+          pre_release_branches: ""
+
+      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            gatewayfm/midenscan-indexer:${{ steps.bump_tag.outputs.new_tag }}
+
+      - name: Create a GitHub release
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
+        with:
+          tag: ${{ steps.bump_tag.outputs.new_tag }}
+          commit: ${{ steps.commit.outputs.sha }}
+          name: ${{ steps.bump_tag.outputs.new_tag }}
+          body: ${{ steps.bump_tag.outputs.changelog }}
+          token: ${{ secrets.GITHUB_TOKEN }}
