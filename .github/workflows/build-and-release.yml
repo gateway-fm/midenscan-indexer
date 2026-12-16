@@ -3,6 +3,10 @@ name: Release & Publish Image
 on:
   workflow_dispatch:
     inputs:
+      ref:
+        description: 'Branch, tag or commit SHA to build and tag'
+        required: true
+        default: 'main'
       custom_tag:
         description: 'Exact version to release, without the "v" prefix (e.g. 0.16.0-alpha.1). Leave empty to auto-bump patch.'
         required: false
@@ -26,6 +30,12 @@ jobs:
       release_tag: ${{ steps.bump_tag.outputs.new_tag }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Resolve commit
+        id: commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Login to Docker Hub (OIDC)
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -42,6 +52,7 @@ jobs:
           default_bump: patch
           tag_prefix: v
           custom_tag: ${{ inputs.custom_tag }}
+          commit_sha: ${{ steps.commit.outputs.sha }}
           append_to_pre_release_tag: ""
           pre_release_branches: ""
 
@@ -61,6 +72,7 @@ jobs:
         uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
         with:
           tag: ${{ steps.bump_tag.outputs.new_tag }}
+          commit: ${{ steps.commit.outputs.sha }}
           name: ${{ steps.bump_tag.outputs.new_tag }}
           body: ${{ steps.bump_tag.outputs.changelog }}
           token: ${{ secrets.GITHUB_TOKEN }}
